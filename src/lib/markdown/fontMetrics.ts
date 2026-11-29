@@ -20,6 +20,8 @@ const widths: Record<string, number> = metrics.widths;
 
 /** Family the widths were extracted from — what diagram labels are laid out for. */
 export const DIAGRAM_FONT_FAMILY = metrics.font;
+/** `--diagram-font-mono` (`--font-mono` JetBrains Mono); the export bundles it too. */
+export const DIAGRAM_FONT_MONO_FAMILY = 'JetBrains Mono';
 
 export function textWidth(
 	text: string,

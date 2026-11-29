@@ -32,6 +32,9 @@ export function useTranslations(locale: Language) {
 			closeMenu: m.post_close_menu(undefined, opt),
 			copied: m.post_copied(undefined, opt),
 			copiedMarkdown: m.post_copied_markdown(undefined, opt),
+			copiedImage: m.post_copied_image(undefined, opt),
+			copiedTextOnly: m.post_copied_text_only(undefined, opt),
+			copyFailed: m.post_copy_failed(undefined, opt),
 		},
 		series: {
 			label: m.series_label(undefined, opt),

@@ -3,7 +3,7 @@ import { inView } from '$lib/attachments/inView';
 import CopyButton from '$lib/components/ui/CopyButton/CopyButton.svelte';
 import { useTranslations } from '$lib/i18n';
 import { locale } from '$lib/i18n-state.svelte';
-import { diagramToPng } from '$lib/scrap/model';
+import { diagramToPng, prefetchDiagramFonts } from '$lib/scrap/model';
 import type { FigureProps } from '../contract';
 import styles from './Figure.module.scss';
 import { PanZoom } from './panzoom.svelte';
@@ -17,7 +17,20 @@ let name = $derived(label ?? t.a11y.diagram);
 let root = $state<HTMLElement>();
 // Pencil wiggle animates only on screen; off screen it paints the static twin.
 let visible = $state(false);
+let warmed = false;
 const view = new PanZoom();
+
+function prepare() {
+	if (root) prefetchDiagramFonts(art, root);
+}
+
+function onVisibility(value: boolean) {
+	visible = value;
+	if (!value || warmed) return;
+	warmed = true;
+	// Read the export faces while the figure is on screen, not inside the copy click.
+	prepare();
+}
 
 function exportImage(): Promise<Blob> {
 	return root ? diagramToPng(art, root) : Promise.reject(new Error('figure not mounted'));
@@ -49,11 +62,11 @@ function exportImage(): Promise<Blob> {
         data-pencil={visible ? undefined : 'static'}
         role="img"
         aria-label={name}
-        {@attach inView((v) => (visible = v))}
+        {@attach inView(onVisibility)}
       >
         {@html art.svg}
       </div>
     </div>
   </div>
-  <CopyButton kind="figure" pinned payload={{ text: source, image: exportImage }} />
+  <CopyButton pinned payload={{ kind: 'figure', text: source, image: exportImage, prepare }} />
 </figure>

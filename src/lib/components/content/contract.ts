@@ -21,8 +21,6 @@ export interface DiagramArt {
 	height: number;
 	/** Custom properties the SVG paints with — pinned when exported as an image. */
 	paint: string[];
-	/** Font the labels were measured in, and the glyphs they use (export subset). */
-	font: { family: string; glyphs: string };
 }
 
 export interface FigureProps {

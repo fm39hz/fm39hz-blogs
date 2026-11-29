@@ -1,7 +1,7 @@
 <script lang="ts">
 import { page } from '$app/state';
 import CopyButton from '$lib/components/ui/CopyButton/CopyButton.svelte';
-import { imageToPng } from '$lib/scrap/model';
+import { imageElementToPng } from '$lib/scrap/model';
 import type { ArticleImageProps } from '../contract';
 import styles from './ArticleImage.module.scss';
 
@@ -14,9 +14,15 @@ let absolute = $derived(new URL(src, page.url).href);
 let markdown = $derived(
 	`![${alt.replaceAll(']', '\\]')}](${/[\s()]/.test(absolute) ? `<${absolute}>` : absolute}${title ? ` "${title}"` : ''})`,
 );
+
+let image = $state<HTMLImageElement>();
+
+function exportImage(): Promise<Blob> {
+	return image ? imageElementToPng(image) : Promise.reject(new Error('image not mounted'));
+}
 </script>
 
 <span class={styles.image} data-image>
-  <img {src} {alt} {title} />
-  <CopyButton kind="image" pinned payload={{ text: markdown, image: () => imageToPng(absolute) }} />
+  <img bind:this={image} {src} {alt} {title} />
+  <CopyButton pinned payload={{ kind: 'image', text: markdown, image: exportImage }} />
 </span>

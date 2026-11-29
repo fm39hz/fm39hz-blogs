@@ -9,5 +9,5 @@ let { html, source }: CodeBlockProps = $props();
 
 <div class={styles.block}>
   {@html html}
-  <CopyButton kind="code" pinned payload={{ text: source }} />
+  <CopyButton pinned payload={{ kind: 'code', text: source }} />
 </div>

@@ -13,6 +13,8 @@
 		"test": "bun test",
 		"format": "bunx --bun @biomejs/biome check --max-diagnostics 100 --write --unsafe && bun run lint:styles --fix",
 		"check:content": "bun scripts/check-content.ts",
+		"font:diagram": "bun scripts/build-diagram-font.ts",
+		"prebuild": "bun scripts/build-diagram-font.ts",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
 	"devDependencies": {

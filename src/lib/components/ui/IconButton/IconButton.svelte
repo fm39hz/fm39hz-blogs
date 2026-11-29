@@ -10,6 +10,7 @@ let {
 	class: className,
 	iconClass,
 	ok = false,
+	disabled = false,
 	...rest
 }: HTMLAttributes<HTMLElement> & {
 	icon: string;
@@ -17,6 +18,8 @@ let {
 	iconClass?: string;
 	/** Success flash (copy grammar). */
 	ok?: boolean;
+	/** Blocks a control that runs work (button only). */
+	disabled?: boolean;
 } = $props();
 </script>
 
@@ -25,7 +28,7 @@ let {
     <Icon icon={ok ? 'ph:check' : icon} class={iconClass ? `${styles.icon} ${iconClass}` : styles.icon} />
   </a>
 {:else}
-  <button type="button" class={[styles.btn, ok && styles.ok, className]} data-ok={ok || undefined} {...rest}>
+  <button type="button" class={[styles.btn, ok && styles.ok, className]} data-ok={ok || undefined} {disabled} {...rest}>
     <Icon icon={ok ? 'ph:check' : icon} class={iconClass ? `${styles.icon} ${iconClass}` : styles.icon} />
   </button>
 {/if}

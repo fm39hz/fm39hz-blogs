@@ -16,10 +16,10 @@ import cfg from '$lib/config';
 import Icon from '$lib/design-system/primitives/Icon.svelte';
 import { useTranslations } from '$lib/i18n';
 import { locale } from '$lib/i18n-state.svelte';
+import { CopyAction } from '$lib/scrap/copy.svelte';
 import { lightbox } from '$lib/state/lightbox.svelte';
 import { slugifyStr } from '$lib/tags';
 import { arrivalPath } from '$lib/utils/back-link';
-import { copyWithFeedback } from '$lib/utils/clipboard';
 import { getLocalizedPath } from '$lib/utils/localized-url';
 import { buildCopyMarkdown } from '$lib/utils/markdown';
 import { buildPostSeo } from '$lib/utils/seo';
@@ -37,7 +37,6 @@ let seo = $derived(meta.title ? buildPostSeo(meta, slug, entry.lang) : null);
 
 let toc = $derived(tocHeadings(meta.headings));
 let tocReady = $derived(toc.length > 0);
-let copiedMd = $state(false);
 let titleSource = $state<HTMLElement>();
 let titleTarget = $state<HTMLElement>();
 let stickyGroup = $state<HTMLElement>();
@@ -60,30 +59,31 @@ afterNavigate(({ from }) => {
 	if (path) origin = path;
 });
 
-async function onCopyMarkdown() {
-	if (!entry?.raw || !meta) return;
-	const text = buildCopyMarkdown(
-		{
-			title: meta.title,
-			description: meta.description,
-			author: meta.author,
-			pubDatetime: meta.pubDatetime,
-			tags: meta.tags,
-			sourceUrl: seo?.canonical,
-			lang: entry.lang,
-			headings: meta.headings ?? [],
-			labels: t.copy,
-			series: data.series ?? undefined,
-		},
-		entry.raw,
-	);
-	await copyWithFeedback(text, {
-		toast: t.post.copiedMarkdown,
-		setCopied: (v) => {
-			copiedMd = v;
-		},
-	});
-}
+// The export document is a pure function of the article: build it at render so the
+// click is a clipboard write and nothing else.
+let markdownExport = $derived(
+	entry?.raw
+		? buildCopyMarkdown(
+				{
+					title: meta.title,
+					description: meta.description,
+					author: meta.author,
+					pubDatetime: meta.pubDatetime,
+					tags: meta.tags,
+					sourceUrl: seo?.canonical,
+					lang: entry.lang,
+					headings: meta.headings ?? [],
+					labels: t.copy,
+					series: data.series ?? undefined,
+				},
+				entry.raw,
+			)
+		: '',
+);
+const markdownCopy = new CopyAction(
+	() => ({ kind: 'markdown', text: markdownExport }),
+	() => t,
+);
 
 function onArticleClick(event: MouseEvent) {
 	if (!(event.target instanceof HTMLImageElement) || !proseEl?.contains(event.target)) return;
@@ -162,8 +162,10 @@ function onArticleClick(event: MouseEvent) {
 					/>
 					<IconButton
 						icon="ph:markdown-logo"
-						onclick={onCopyMarkdown}
-						ok={copiedMd}
+						onclick={() => markdownCopy.run()}
+						ok={markdownCopy.done}
+						disabled={markdownCopy.pending || !markdownExport}
+						aria-busy={markdownCopy.pending}
 						title={t.a11y.copyMarkdown}
 						aria-label={t.a11y.copyMarkdown}
 					/>

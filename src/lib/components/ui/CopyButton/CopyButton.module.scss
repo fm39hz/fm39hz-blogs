@@ -9,6 +9,10 @@
   padding: 0.25rem;
   cursor: pointer;
   transition: transform var(--d-fast) var(--ease-out);
+
+  &:disabled {
+    cursor: progress;
+  }
 }
 
 .pinned {
@@ -18,12 +22,12 @@
   z-index: var(--z-raised);
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
   transform: rotate(-15deg) scale(var(--scale-hover));
   color: var(--accent);
 }
 
-.btn:active {
+.btn:active:not(:disabled) {
   transform: rotate(-20deg) scale(var(--scale-active));
   transition-timing-function: var(--ease-bounce);
 }
@@ -36,4 +40,14 @@
 .icon {
   width: var(--icon-lg);
   height: var(--icon-lg);
+}
+
+.spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
 }

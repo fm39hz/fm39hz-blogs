@@ -12,12 +12,15 @@ let t = $derived(useTranslations(locale.value));
 {#if browser}
   <div {...globalToaster.root} class={styles.root}>
     {#each globalToaster.toasts as toast (toast.id)}
-      <div {...toast.content} class={styles.toast}>
+      <div {...toast.content} class={styles.toast} data-tone={toast.data.tone}>
         <div class={styles.iconContainer}>
-          <Icon icon="ph:check-circle-bold" class={styles.statusIcon} />
+          <Icon
+            icon={toast.data.tone === 'error' ? 'ph:x-circle-bold' : 'ph:check-circle-bold'}
+            class={styles.statusIcon}
+          />
         </div>
         <div class={styles.message}>
-          <span {...toast.title}>{toast.data}</span>
+          <span {...toast.title}>{toast.data.message}</span>
         </div>
         <button {...toast.close} class={styles.closeBtn} aria-label={t.a11y.closeNotification}>
           <Icon icon="ph:x-bold" class={styles.closeIcon} />

@@ -205,7 +205,11 @@ graph LR
 
 Both are prerendered to SVG at build time: Mermaid by pele (`src/lib/markdown/mermaid.ts`), Vega-Lite
 by a headless Vega View (`src/lib/markdown/vega.ts`). Label widths for both come from
-`fontMetrics.ts` (`sriracha-metrics.json`); a broken diagram fails the build. The highlighter emits `<Components.Figure>` (diagrams) and
+`fontMetrics.ts` (`sriracha-metrics.json`); a broken diagram fails the build. Copying a figure as PNG
+inlines the label faces bundled at build (`src/lib/assets/fonts/` + `fonts.json`, regenerate with
+`bun run font:diagram`), so the export never calls Google at click time. The PNG is cached by its
+pinned CSS (which includes the theme) and pixel scale. The highlighter emits
+`<Components.Figure>` (diagrams) and
 `<Components.CodeBlock>` (Shiki) from the content layout `src/lib/components/content/Layout.svelte`;
 `.md` files compile in legacy mode because mdsvex wraps them in `<Layout {...$$props}>`. Diagrams
 are themed only through the `--diagram-*` tokens in `global.scss` (see `STYLING.md`).

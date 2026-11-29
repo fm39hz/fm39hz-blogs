@@ -6,9 +6,7 @@
 
 import type { Element } from 'hast';
 import { fromHtml } from 'hast-util-from-html';
-import { toString as textOf } from 'hast-util-to-string';
 import type { DiagramArt } from '../components/content/contract';
-import { DIAGRAM_FONT_FAMILY } from './fontMetrics';
 import { visitElements } from './hast';
 
 /** Custom-property references inside one CSS value (`fill="var(--x)"`, `style`). */
@@ -29,13 +27,10 @@ export function diagramArt(svg: string): DiagramArt {
 		}
 	});
 
-	const glyphs = [...new Set(textOf(root).replace(/\s/g, ''))].sort().join('');
-
 	return {
 		svg,
 		width: Number(root.properties.width),
 		height: Number(root.properties.height),
 		paint: [...paint].sort(),
-		font: { family: DIAGRAM_FONT_FAMILY, glyphs },
 	};
 }
