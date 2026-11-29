@@ -15,7 +15,7 @@ series:
 description: What follows once the necessary condition is on the table, and where purpose, consequences, and the player actually sit.
 ---
 
-In [part 1](my-thought-about-games.md), I laid out the structural condition and the bridge to Game. Now for the next question: what does all of that actually settle?
+In previous article, I laid out the structural condition and the bridge to Game. Now for the next question: what does all of that actually settle?
 
 It settles where the argument must look.
 
@@ -154,5 +154,3 @@ I think, as Indie game dev, we should keep 1 thing simple: before trying to make
 Recreating your imagination is not a matter of drawing a map, throwing a story and a mountain of content into it, then adding button prompts. Any configured form I am willing to call a Game here must have Rules, a Possibility Space, and non-empty Gameness Support, while a Trajectory appears only when an Operating Instance actually runs it, you know, all the bullshit I have been rambling about above.
 
 I am not trying to provide every answer. I am trying to make the question precise enough that the next answer has somewhere solid to stand. Every distinction up there is doing a job, and the only reason any of them exists is that without it a sentence I needed could not be said at all. If I ever catch one just standing around looking clever, it goes. If you want to understand the thing you are passionate about before deciding what else to do with it, I hope this gives you a perspective worth pondering.
-
-The [formal account](what-does-gameness-actually-look-like.md) develops the definitions and the consequences of the proposed bridge.
