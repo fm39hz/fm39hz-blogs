@@ -21,9 +21,7 @@ export const load: PageServerLoad = ({ params, url }) => {
 		const fallback = selectTranslation(translations, locale)!;
 		redirect(307, getLocalizedPath(url.pathname, fallback.lang));
 	}
-	const series = article.metadata.series
-		? getArticleSeries(params.slug, article.metadata.series, locale, context)
-		: null;
+	const series = getArticleSeries(params.slug, locale, context);
 
 	return { article, translations, series };
 };

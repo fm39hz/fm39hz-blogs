@@ -1,21 +1,17 @@
 ---
 author: FM39hz
 pubDatetime: 2026-10-21
-modDatetime: 2026-11-18
+modDatetime: 2026-11-30
 title: Render fixtures
 featured: false
-draft: true
+visibility: private
 tags:
   - fixtures
-series:
-  id: render-test
-  title: Render Test
-  order: 1
-description: Every content feature the site renders, in one draft page for visual and build checks.
+description: Every content feature the site renders, in one private page for visual and build checks.
 ---
 
 <!--
-  Test page, never published (draft: true, visible only in `bun run dev`).
+  Test page, never public (visibility: private, visible in preview and `bun run dev`).
   It is still compiled by `bun run build`, so a broken diagram or chart here fails the build.
   Add a section whenever the content pipeline learns a new feature, and mirror it in
   render-fixtures.vi.md with the same heading levels (bilingual TOC check).

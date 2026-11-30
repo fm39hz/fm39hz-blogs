@@ -10,8 +10,9 @@ import {
 	listArticleSummaries,
 } from '$lib/server/article-repository.server';
 import { getUniqueTags, slugifyAll } from '$lib/tags';
-import type { Language, SeriesMeta } from '$lib/types';
-import { buildSeriesInfo } from './series';
+import type { Language } from '$lib/types';
+import { SERIES } from '../../content/series';
+import { buildSeriesInfo, seriesForSlug } from './series';
 import type { ArticleCard, ArticleSummary, PublicationContext, SeriesInfo } from './types';
 
 function publicArticles(context = publicationContext()) {
@@ -66,13 +67,15 @@ export function getArticlesForTopic(tag: string, locale: Language, context?: Pub
 }
 export function getArticleSeries(
 	currentSlug: string,
-	seriesMeta: SeriesMeta,
 	locale: Language,
 	context?: PublicationContext,
-): SeriesInfo {
+): SeriesInfo | null {
+	const definition = seriesForSlug(currentSlug, SERIES);
+	if (!definition) return null;
 	return buildSeriesInfo(
 		currentSlug,
-		seriesMeta,
+		definition,
 		selectCatalogArticles(publicArticles(context), locale),
+		locale,
 	);
 }

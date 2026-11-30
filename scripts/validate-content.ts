@@ -2,21 +2,71 @@ import { readdir, readFile } from 'node:fs/promises';
 import { mdsvex } from 'mdsvex';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
+import { SERIES } from '../src/content/series';
+import {
+	collectArticleLinks,
+	type LinkOccurrence,
+	type LinkSource,
+	type LinkTarget,
+	parseArticleLink,
+	resolveArticleLink,
+} from '../src/lib/content/article-links';
 import { toPostMeta } from '../src/lib/content/frontmatter';
 import { assertEquivalentHeadings, contentLocale, contentSlug } from '../src/lib/content/policy';
-import { validateSeriesEntries } from '../src/lib/content/series';
+import { type PublicationState, publicationState } from '../src/lib/content/publication-state';
+import { validateSeriesCatalog } from '../src/lib/content/series';
+import type { ContentHeading } from '../src/lib/content/types';
+import { SCHEDULED_POST_MARGIN_MS } from '../src/lib/data/publication';
+import type { Language } from '../src/lib/locale';
 import { remarkHeadingSlugs } from '../src/lib/markdown/headingSlug';
+
+function isLinkOccurrences(value: unknown): value is LinkOccurrence[] {
+	return (
+		Array.isArray(value) &&
+		value.every(
+			(item) =>
+				typeof item === 'object' &&
+				item !== null &&
+				typeof Reflect.get(item, 'url') === 'string' &&
+				typeof Reflect.get(item, 'line') === 'number',
+		)
+	);
+}
+
+/** Catalog used by both validation and the build-time link rewrite. */
+export function linkCatalog(
+	entries: readonly {
+		slug: string;
+		lang: Language;
+		metadata: { headings?: ContentHeading[] };
+		state: PublicationState;
+	}[],
+): LinkTarget[] {
+	return entries.map((entry) => ({
+		slug: entry.slug,
+		lang: entry.lang,
+		state: entry.state,
+		headings: entry.metadata.headings ?? [],
+	}));
+}
+
+export function linkStatesByFile(
+	entries: readonly { name: string; state: PublicationState }[],
+): Map<string, PublicationState> {
+	return new Map(entries.map((entry) => [entry.name, entry.state]));
+}
 
 export async function validateContent() {
 	const directory = new URL('../src/content/articles/', import.meta.url);
 	const files = (await readdir(directory)).filter((name) => name.endsWith('.md')).sort();
+	const now = Date.now();
 	const entries = await Promise.all(
 		files.map(async (name) => {
 			const source = await readFile(new URL(name, directory), 'utf8');
 			const result = await mdsvex({
 				extensions: ['.md'],
 				highlight: false,
-				remarkPlugins: [remarkGfm, remarkMath, remarkHeadingSlugs],
+				remarkPlugins: [remarkGfm, remarkMath, remarkHeadingSlugs, collectArticleLinks],
 			}).markup({ content: source, filename: name });
 			const metadata = toPostMeta(result?.data?.fm, name);
 			return {
@@ -24,6 +74,10 @@ export async function validateContent() {
 				slug: contentSlug(name),
 				lang: contentLocale(name, metadata.lang),
 				metadata,
+				state: publicationState(metadata, now, SCHEDULED_POST_MARGIN_MS),
+				links: isLinkOccurrences(result?.data?.articleLinks)
+					? result.data.articleLinks
+					: [],
 			};
 		}),
 	);
@@ -36,7 +90,7 @@ export async function validateContent() {
 		group.push(entry);
 		groups.set(entry.slug, group);
 	}
-	validateSeriesEntries(entries);
+	validateSeriesCatalog(entries, SERIES);
 	for (const [slug, group] of groups) {
 		if (group.length === 2) {
 			assertEquivalentHeadings(
@@ -44,6 +98,46 @@ export async function validateContent() {
 				group[1].metadata.headings ?? [],
 				`${slug} (${group[0].name}, ${group[1].name})`,
 			);
+			if (group[0].state !== group[1].state) {
+				console.warn(
+					`${slug}: translations are ${group[0].state} (${group[0].name}) and ` +
+						`${group[1].state} (${group[1].name}); series parts differ by locale`,
+				);
+			}
+		}
+	}
+
+	const catalog = linkCatalog(entries);
+	for (const entry of entries) {
+		const source: LinkSource = {
+			slug: entry.slug,
+			lang: entry.lang,
+			state: entry.state,
+			headings: entry.metadata.headings ?? [],
+		};
+		for (const link of entry.links) {
+			const ref = parseArticleLink(link.url);
+			if (!ref) continue;
+			const resolved = resolveArticleLink(ref, source, catalog);
+			const at = `${entry.name}:${link.line}`;
+			switch (resolved.status) {
+				case 'unknown-slug':
+					throw new Error(`${at}: no article matches "${ref.slug}"`);
+				case 'private-target':
+					throw new Error(`${at}: "${ref.slug}" is private and must never be referenced`);
+				case 'forward-reference':
+					throw new Error(
+						`${at}: published article links forward to unpublished "${ref.slug}". ` +
+							'Publish the target first or remove the link.',
+					);
+				case 'locale-fallback':
+					console.warn(
+						`${at}: "${ref.slug}" has no ${entry.lang} version; linking to ${resolved.href}`,
+					);
+					break;
+				default:
+					break;
+			}
 		}
 	}
 	return entries;

@@ -151,6 +151,29 @@ description: Brief description
 - `loadPageEntriesAsync(slug)` - full content for individual pages
 - `listArticleSlugs()` - for prerender entries
 
+### Publication states and cross-references
+
+`publicationState()` (`src/lib/content/publication-state.ts`) separates authorial intent
+(`private` / `draft` / `scheduled` / `public`) from preview visibility: preview shows every
+state, production only `public`. `visibility: private` in frontmatter is for notes and fixtures
+that must never be published (`render-fixtures*.md` uses it); they are still compiled by
+`bun run build`, so a broken diagram there still fails the build.
+
+Articles reference each other with source-relative Markdown links (`part-2.md`,
+`part-2.vi.md#anchor`). `scripts/validate-content.ts` rejects unknown slugs, references to
+private articles, and **forward links from a published article to an unpublished one** with
+file:line; `remarkArticleLinks` rewrites valid refs to localized URLs in `vite.config.ts`.
+Internal `#anchor` links are remapped by heading index across translations. `handleHttpError`
+is deliberately not configured: a genuinely broken URL still fails prerendering.
+
+### Series
+
+`src/content/series.ts` is the only place series are declared: `id`, localized `titles`, and an
+ordered `parts` list of slugs. Article frontmatter has no `series` field. `buildSeriesInfo()`
+numbers the visible parts 1..N in catalog order; unpublished parts are skipped by the normal
+publication filter. `validateSeriesCatalog()` rejects unknown or duplicate slugs and cross-series
+membership at config load.
+
 ### Slug Parsing
 
 `src/lib/content/policy.ts` handles language-aware file names (suffixes derive from `LANGUAGES`):
@@ -306,9 +329,9 @@ Complex components use class-based patterns (e.g., `SiteHeader` in `header.svelt
 standalone assertions: run each with `bun <file>`. Use `bun run check` for Svelte diagnostics and
 SCSS linting.
 
-`src/content/articles/render-fixtures.md` (+ `.vi.md`) is a draft page holding every content
+`src/content/articles/render-fixtures.md` (+ `.vi.md`) is a private page holding every content
 feature: inline marks, lists, quotes, code, each table shape, every diagram/chart kind, math, images
-and disclosures. It is visible only in `bun run dev` at `/articles/render-fixtures`, but `bun run
+and disclosures. It is visible in preview at `/articles/render-fixtures` but never published; `bun run
 build` still compiles it, so a broken fixture fails the build. When the content pipeline gains a
 feature, add a section to both files at the same heading level (bilingual TOC check).
 

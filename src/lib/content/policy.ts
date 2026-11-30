@@ -1,6 +1,7 @@
 import type { PostMeta } from '$lib/types';
 // Relative, not $lib: vite.config loads this module before aliases exist.
 import { BASE_LANGUAGE, isLanguage, LANGUAGES, type Language } from '../locale';
+import { isVisible, publicationState } from './publication-state';
 import type { ArchiveYearGroup, ArticleSummary, ContentHeading, PublicationContext } from './types';
 
 /** `name.<locale>.md` — locales from project.inlang, never hand-listed. */
@@ -30,11 +31,7 @@ export function contentSlug(fileName: string): string {
 }
 
 export function isPublished(metadata: PostMeta, context: PublicationContext): boolean {
-	if (context.mode === 'preview') return true;
-	return (
-		!metadata.draft &&
-		new Date(metadata.pubDatetime).getTime() - context.scheduledMarginMs < context.now
-	);
+	return isVisible(publicationState(metadata, context.now, context.scheduledMarginMs), context);
 }
 
 export function selectTranslation<T extends { lang: Language }>(

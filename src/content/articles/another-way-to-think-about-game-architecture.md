@@ -1,7 +1,7 @@
 ---
 author: FM39hz
 pubDatetime: 2026-07-07
-modDatetime: 2026-11-29
+modDatetime: 2026-11-30
 title: Another way to think about Game Architecture
 featured: false
 draft: false
@@ -10,10 +10,6 @@ tags:
   - architecture
   - game-dev
   - systems-design
-series:
-  id: gamedev-101
-  title: Game Dev 101
-  order: 3
 description: I used to live inside my engine, rent-free and grateful. Then I read my own diary and got embarrassed.
 ---
 

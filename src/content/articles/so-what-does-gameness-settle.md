@@ -1,17 +1,13 @@
 ---
 author: FM39hz
 pubDatetime: 2026-11-29
-modDatetime: 2026-11-29
+modDatetime: 2026-11-30
 title: So what does Gameness actually settle?
 featured: false
 draft: false
 tags:
   - game-dev
   - ramble
-series:
-  id: gamedev-101
-  title: Game Dev 101
-  order: 2
 description: What follows once the necessary condition is on the table, and where purpose, consequences, and the player actually sit.
 ---
 

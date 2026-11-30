@@ -2,135 +2,102 @@ import assert from 'node:assert/strict';
 import { describe, it as test } from 'node:test';
 import { resolveLanguage } from '$lib/locale';
 import type { Language, PostMeta } from '$lib/types';
-import { toPostMeta } from './frontmatter';
-import { buildSeriesInfo, type SeriesValidationEntry, validateSeriesEntries } from './series';
+import type { SeriesDefinition } from '../../content/series';
+import {
+	buildSeriesInfo,
+	type SeriesValidationEntry,
+	seriesForSlug,
+	validateSeriesCatalog,
+} from './series';
 
 const language: Language = 'en';
 
-function metadata(series?: PostMeta['series']): PostMeta {
-	return {
-		title: 'Article',
-		description: 'Desc',
-		pubDatetime: '2026-01-01',
-		tags: [],
-		series,
-	};
+function metadata(): PostMeta {
+	return { title: 'Article', description: 'Desc', pubDatetime: '2026-01-01', tags: [] };
 }
 
-function entry(slug: string, order: number, title = 'Game Dev 101'): SeriesValidationEntry {
-	return {
-		name: `${slug}.md`,
-		slug,
-		lang: language,
-		metadata: metadata({ id: 'gamedev-101', title, order }),
-	};
+function entry(slug: string, lang: Language = language): SeriesValidationEntry {
+	return { name: `${slug}.md`, slug, lang, metadata: metadata() };
 }
 
-describe('series frontmatter and navigation', () => {
-	test('parses valid series with explicit id', () => {
-		const meta = toPostMeta(
-			{
-				title: 'Part Two',
-				description: 'Desc',
-				pubDatetime: '2026-01-01',
-				tags: ['game'],
-				series: {
-					id: 'game-arch',
-					title: 'Game Architecture',
-					order: 2,
-				},
-			},
-			'test.md',
+function definition(parts: string[]): SeriesDefinition {
+	return { id: 'gamedev-101', titles: { en: 'Game Dev 101', vi: 'Lập trình game 101' }, parts };
+}
+
+describe('series catalog validation', () => {
+	test('rejects a part with no article', () => {
+		assert.throws(
+			() => validateSeriesCatalog([entry('part-1')], [definition(['part-2'])]),
+			/part "part-2" has no article/,
 		);
-		assert.deepEqual(meta.series, {
-			id: 'game-arch',
-			title: 'Game Architecture',
-			order: 2,
-		});
 	});
 
-	test('generates slug id when id is omitted in series', () => {
-		const meta = toPostMeta(
-			{
-				title: 'Part One',
-				description: 'Desc',
-				pubDatetime: '2026-01-01',
-				tags: [],
-				series: {
-					title: 'Game Architecture',
-					order: 1,
-				},
-			},
-			'test.md',
+	test('rejects a duplicate part and a slug owned by two series', () => {
+		assert.throws(
+			() => validateSeriesCatalog([entry('part-1')], [definition(['part-1', 'part-1'])]),
+			/duplicate part/,
 		);
-		assert.equal(meta.series?.id, 'game-architecture');
-		assert.equal(meta.series?.order, 1);
-	});
-
-	test('rejects non-positive or non-integer order', () => {
 		assert.throws(
 			() =>
-				toPostMeta(
-					{
-						title: 'Invalid',
-						description: 'Desc',
-						pubDatetime: '2026-01-01',
-						tags: [],
-						series: {
-							title: 'Series',
-							order: 0,
-						},
-					},
-					'test.md',
+				validateSeriesCatalog(
+					[entry('part-1')],
+					[definition(['part-1']), { ...definition(['part-1']), id: 'other' }],
 				),
-			/series\.order.*must be a positive integer/,
+			/belongs to both/,
 		);
 	});
 
-	test('builds ordered navigation around the current article', () => {
-		const info = buildSeriesInfo('part-2', { id: 'series', title: 'Series', order: 2 }, [
-			{
-				slug: 'part-3',
-				lang: language,
-				metadata: metadata({ id: 'series', title: 'Series', order: 3 }),
-			},
-			{
-				slug: 'part-1',
-				lang: language,
-				metadata: metadata({ id: 'series', title: 'Series', order: 1 }),
-			},
-			{
-				slug: 'part-2',
-				lang: language,
-				metadata: metadata({ id: 'series', title: 'Series', order: 2 }),
-			},
-		]);
+	test('finds the owning series by slug', () => {
+		const catalog = [definition(['part-1', 'part-2'])];
+		assert.equal(seriesForSlug('part-2', catalog)?.id, 'gamedev-101');
+		assert.equal(seriesForSlug('part-3', catalog), null);
+	});
+});
 
+describe('series navigation', () => {
+	test('numbers visible parts in catalog order', () => {
+		const info = buildSeriesInfo(
+			'part-2',
+			definition(['part-1', 'part-2', 'part-3']),
+			[entry('part-3'), entry('part-1'), entry('part-2')],
+			language,
+		);
+		assert.equal(info.title, 'Game Dev 101');
 		assert.deepEqual(
-			info.parts.map((part) => part.slug),
-			['part-1', 'part-2', 'part-3'],
+			info.parts.map((part) => [part.slug, part.order]),
+			[
+				['part-1', 1],
+				['part-2', 2],
+				['part-3', 3],
+			],
 		);
 		assert.equal(info.prev?.slug, 'part-1');
 		assert.equal(info.next?.slug, 'part-3');
-		assert.equal(info.parts[1].isCurrent, true);
+		assert.equal(info.totalParts, 3);
 	});
 
-	test('rejects duplicate order within one locale', () => {
-		assert.throws(
-			() => validateSeriesEntries([entry('part-1', 1), entry('other-part-1', 1)]),
-			/duplicate order 1/,
+	test('skips unpublished parts and renumbers the rest', () => {
+		const info = buildSeriesInfo(
+			'part-3',
+			definition(['part-1', 'part-2', 'part-3']),
+			[entry('part-1'), entry('part-3')],
+			language,
 		);
+		assert.deepEqual(
+			info.parts.map((part) => [part.slug, part.order]),
+			[
+				['part-1', 1],
+				['part-3', 2],
+			],
+		);
+		assert.equal(info.currentOrder, 2);
+		assert.equal(info.totalParts, 2);
+		assert.equal(info.prev?.slug, 'part-1');
 	});
 
-	test('rejects partial series membership across translations', () => {
-		const translated = {
-			...entry('part-1', 1),
-			lang: resolveLanguage('vi'),
-			metadata: metadata(),
-		};
-		assert.throws(
-			() => validateSeriesEntries([entry('part-1', 1), translated]),
-			/translations must declare the same series membership/,
-		);
+	test('uses the title in the reader language', () => {
+		const vi = resolveLanguage('vi');
+		const info = buildSeriesInfo('part-1', definition(['part-1']), [entry('part-1', vi)], vi);
+		assert.equal(info.title, 'Lập trình game 101');
 	});
 });

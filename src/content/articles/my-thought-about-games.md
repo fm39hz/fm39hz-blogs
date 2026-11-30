@@ -1,17 +1,13 @@
 ---
 author: FM39hz
 pubDatetime: 2026-01-02
-modDatetime: 2026-11-29
+modDatetime: 2026-11-30
 title: My thoughts about Games
 featured: false
 draft: false
 tags:
   - game-dev
   - ramble
-series:
-  id: gamedev-101
-  title: Game Dev 101
-  order: 1
 description: Just some scattered thoughts, from my own biased perspective.
 ---
 

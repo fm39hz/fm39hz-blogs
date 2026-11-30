@@ -13,8 +13,9 @@ import remarkMath from 'remark-math';
 import remarkToc from 'remark-toc';
 import { createHighlighter } from 'shiki';
 import { defineConfig } from 'vite';
-import { validateContent } from './scripts/validate-content';
+import { linkCatalog, linkStatesByFile, validateContent } from './scripts/validate-content';
 import { emitComponent } from './src/lib/components/content/contract';
+import { remarkArticleLinks } from './src/lib/content/article-links';
 import { isPublished } from './src/lib/content/policy';
 import { SCHEDULED_POST_MARGIN_MS } from './src/lib/data/publication';
 import { resolveLanguage } from './src/lib/locale';
@@ -142,6 +143,13 @@ export default defineConfig(async () => {
 							remarkFootnotes,
 							remarkMath,
 							remarkHeadingSlugs,
+							[
+								remarkArticleLinks,
+								{
+									catalog: linkCatalog(content),
+									statesByFile: linkStatesByFile(content),
+								},
+							],
 							[remarkToc, tocOptions],
 							[
 								function () {

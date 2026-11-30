@@ -8,8 +8,7 @@
  */
 
 import { isLanguage } from '../locale';
-import type { PostMeta, SeriesMeta } from '../types';
-import { slugifyStr } from '../utils/slug';
+import type { PostMeta } from '../types';
 import type { ContentHeading } from './types';
 
 function field(source: object, key: string): unknown {
@@ -57,17 +56,11 @@ function isHeading(value: unknown): value is ContentHeading {
 	);
 }
 
-function optionalSeries(source: object, file: string): SeriesMeta | undefined {
-	const raw = field(source, 'series');
-	if (raw === undefined || raw === null) return undefined;
-	if (typeof raw !== 'object') fail(file, 'series', 'an object with title and order');
-	const title = requiredString(raw, 'title', file);
-	const rawOrder = field(raw, 'order');
-	if (typeof rawOrder !== 'number' || !Number.isInteger(rawOrder) || rawOrder <= 0) {
-		fail(file, 'series.order', 'a positive integer');
-	}
-	const id = optionalString(raw, 'id', file) ?? slugifyStr(title);
-	return { id, title, order: rawOrder };
+function optionalVisibility(source: object, file: string): 'private' | undefined {
+	const value = field(source, 'visibility');
+	if (value === undefined || value === null) return undefined;
+	if (value === 'private') return 'private';
+	return fail(file, 'visibility', "'private'");
 }
 
 /** Validate parsed frontmatter (`result.data.fm`) of `file` into `PostMeta`. */
@@ -107,11 +100,11 @@ export function toPostMeta(value: unknown, file: string): PostMeta {
 		author: optionalString(value, 'author', file),
 		featured: optionalBoolean(value, 'featured', file),
 		draft: optionalBoolean(value, 'draft', file),
+		visibility: optionalVisibility(value, file),
 		ogImage: optionalString(value, 'ogImage', file),
 		canonicalURL: optionalString(value, 'canonicalURL', file),
 		hideEditPost: optionalBoolean(value, 'hideEditPost', file),
 		location: optionalString(value, 'location', file),
 		timezone: optionalString(value, 'timezone', file),
-		series: optionalSeries(value, file),
 	};
 }
