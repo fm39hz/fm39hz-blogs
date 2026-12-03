@@ -20,6 +20,19 @@ import { SCHEDULED_POST_MARGIN_MS } from '../src/lib/data/publication';
 import type { Language } from '../src/lib/locale';
 import { remarkHeadingSlugs } from '../src/lib/markdown/headingSlug';
 
+/** Sriracha's precomposed Vietnamese glyphs come from its `vietnamese`
+ * subset. Decomposed text resolves each combining mark through the later
+ * `latin` face instead, so accents sit at wrong anchors. Require NFC in source.
+ */
+function assertNfc(source: string, name: string): void {
+	const lines = source.split(/\r?\n/);
+	for (const [index, line] of lines.entries()) {
+		if (line !== line.normalize('NFC')) {
+			throw new Error(`${name}:${index + 1}: text must be NFC (decomposed diacritics)`);
+		}
+	}
+}
+
 function isLinkOccurrences(value: unknown): value is LinkOccurrence[] {
 	return (
 		Array.isArray(value) &&
@@ -63,6 +76,7 @@ export async function validateContent() {
 	const entries = await Promise.all(
 		files.map(async (name) => {
 			const source = await readFile(new URL(name, directory), 'utf8');
+			assertNfc(source, name);
 			const result = await mdsvex({
 				extensions: ['.md'],
 				highlight: false,
