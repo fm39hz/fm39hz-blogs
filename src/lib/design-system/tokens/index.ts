@@ -11,4 +11,4 @@ export {
 	SITE_FONT_STYLESHEET,
 } from './fonts';
 export { socialIcons } from './icons';
-export { headerChrome } from './layout';
+export { titleMotion } from './titleMotion';

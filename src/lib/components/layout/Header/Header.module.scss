@@ -4,7 +4,12 @@
 
 /* ── Structure ──────────────────────────────────────────── */
 
+/* One sticky chrome on every breakpoint. Article chrome stacks below it via
+ * --site-header-h, so the layers never compete on the z axis. */
 .root {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
   background: var(--bg);
   width: 100%;
 }
@@ -86,53 +91,28 @@
   gap: var(--space-xs);
 }
 
-.spacer {
-  display: none;
-}
-
 /* Scrim only used when mobile menu open (mounted via {#if}) */
 .scrim {
   display: none;
 }
 
 /* ── Mobile ───────────────────────────────────────────────
- * fixed bar + content-sized panel (slide down) + scrim opacity
- * mirrors GearMenu: panel hugs content, outside = dismiss
+ * The panel is an overlay so opening it never changes the sticky height.
  */
 @media (width < bp.$sm) {
-  .root {
-    position: fixed;
-    top: 0;
-    inset-inline: 0;
-    z-index: var(--z-sticky);
-    transition:
-      transform var(--d-normal) var(--ease-out),
-      box-shadow var(--d-normal) var(--ease-out);
-  }
-
-  .root[data-hidden='true'] {
-    transform: translateY(-100%);
-  }
-
-  .root[data-elevated='true'],
-  .root[data-open='true'] {
-    box-shadow: 0 4px 20px color-mix(in srgb, var(--fg) 4%, transparent);
-  }
-
-  .root[data-open='true'] {
-    z-index: var(--z-modal);
-    transform: none; /* force visible while open */
-  }
-
   .panel {
     display: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    padding-inline: var(--space-md);
+    padding-block: var(--space-sm) var(--space-md);
+    background: var(--bg);
+    border-bottom: var(--line-solid);
   }
 
   .root[data-open='true'] > .shell > .panel {
     display: block;
-    background: var(--bg);
-    border-bottom: var(--line-solid);
-    padding-block: var(--space-sm) var(--space-md);
     animation: header-panel-in var(--d-enter) var(--ease-out) both;
   }
 
@@ -140,17 +120,10 @@
     display: block;
     position: fixed;
     inset: 0;
-    z-index: calc(var(--z-modal) - 1);
+    z-index: var(--z-scrim);
     pointer-events: none; /* dismiss = document outside-click on real content */
     background: color-mix(in srgb, var(--fg) 28%, transparent);
     animation: header-scrim-in var(--d-normal) var(--ease-out) both;
-  }
-
-  .spacer {
-    display: block;
-    height: var(--header-bar-h, 4.5rem);
-    pointer-events: none;
-    visibility: hidden;
   }
 }
 
@@ -178,10 +151,6 @@
 
 /* ── Desktop ────────────────────────────────────────────── */
 @media (width >= bp.$sm) {
-  .root {
-    position: relative;
-  }
-
   .shell {
     display: flex;
     align-items: center;
@@ -233,10 +202,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root {
-    transition: none;
-  }
-
   .root[data-open='true'] > .shell > .panel,
   .scrim {
     animation: none;

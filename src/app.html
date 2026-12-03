@@ -17,6 +17,7 @@
 		</script>
 	</head>
 	<body>
-		<div style="display: contents">%sveltekit.body%</div>
+		<!-- Real box: Firefox loses sticky offsets inside a display:contents wrapper. -->
+		<div data-app-shell>%sveltekit.body%</div>
 	</body>
 </html>

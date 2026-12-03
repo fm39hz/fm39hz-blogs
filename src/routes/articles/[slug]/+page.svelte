@@ -19,6 +19,7 @@ import { locale } from '$lib/i18n-state.svelte';
 import { CopyAction } from '$lib/scrap/copy.svelte';
 import { lightbox } from '$lib/state/lightbox.svelte';
 import { slugifyStr } from '$lib/tags';
+import { siteHeaderBottom } from '$lib/ui/chromeMetrics';
 import { arrivalPath } from '$lib/utils/back-link';
 import { getLocalizedPath } from '$lib/utils/localized-url';
 import { buildCopyMarkdown } from '$lib/utils/markdown';
@@ -45,6 +46,7 @@ const projectTitle = titleTransition(
 	() => titleSource,
 	() => titleTarget,
 	() => stickyGroup,
+	siteHeaderBottom,
 	(frame) => {
 		titleFrame = frame;
 	},

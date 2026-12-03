@@ -44,10 +44,15 @@
   /* Stacking order */
   --z-base: 0;
   --z-raised: 10;
+  --z-content-title: 11; /* title projection over article chrome, under site header */
   --z-dropdown: 100;
+  --z-scrim: 190; /* dims page content but stays under the sticky site header */
   --z-sticky: 200;
   --z-modal: 300;
   --z-toast: 400;
+
+  /* Pre-hydration estimate; SiteHeader publishes the measured px after mount. */
+  --site-header-h: calc(var(--space-md) * 2 + var(--fs-xl) * var(--lh-normal) + var(--border-w));
   --bp-sm: #{bp.$sm};
   --bp-lg: #{bp.$lg};
   --op-muted: 0.8;
@@ -151,6 +156,10 @@ html {
   font-size: 16px;
   overflow-y: scroll;
   scrollbar-gutter: stable;
+
+  /* macOS Firefox rubber-bands the whole page at the edges, dragging the
+   * sticky header down with it. No bounce, no pull-to-refresh. */
+  overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
 
   /* Smooth scroll only for in-page actions, disabled during view transitions */
@@ -207,8 +216,14 @@ body {
   background: var(--bg);
   color: var(--fg);
   min-height: 100svh;
+}
+
+/* SvelteKit's body wrapper needs a real box: Firefox cannot track sticky
+ * offsets through `display: contents`. It owns the page column layout. */
+[data-app-shell] {
   display: flex;
   flex-direction: column;
+  min-height: 100svh;
 }
 
 mark {
@@ -217,7 +232,14 @@ mark {
 }
 
 button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
-:target { scroll-margin-block: 1rem; }
+:target { scroll-margin-block: calc(var(--site-header-h) + 1rem); }
+
+/* Same estimate for the larger desktop bar; measured value wins after mount. */
+@media (width >= bp.$sm) {
+  :root {
+    --site-header-h: calc(var(--space-lg) * 2 + var(--fs-2xl) * var(--lh-normal) + var(--border-w));
+  }
+}
 
 @media (width < bp.$sm) {
   .katex-display { font-size: 0.875rem; }
