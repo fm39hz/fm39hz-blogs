@@ -93,6 +93,10 @@
 
   h1, h2, h3, h4 { line-height: var(--lh-tight); }
 
+  /* Sriracha has no bold face. Synthetic bold thickens Vietnamese stacked
+   * diacritics, so use the real outlines and keep emphasis via size/case. */
+  h1, h2, h3, h4, th, strong { font-synthesis: none; }
+
   /* ── Links ──────────────────────────────────────────────── */
   a {
     color: var(--fg);

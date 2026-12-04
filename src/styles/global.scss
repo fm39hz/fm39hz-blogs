@@ -1,5 +1,17 @@
 @use '../lib/design-system/tokens/breakpoints' as bp;
 
+/* Sriracha's ỗ (U+1ED7) has an inverted circumflex. This one-glyph override is
+ * generated from the OFL font (see static/fonts/OFL-Sriracha.txt); every other
+ * codepoint keeps coming from the CDN family below. */
+@font-face {
+  font-family: 'Sriracha Fixed';
+  src: url('/fonts/sriracha-1ed7-v2.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1ED7;
+}
+
 :root, [data-theme="light"] {
   --bg: #faedcd;
   --fg: #5c6a72;
@@ -10,7 +22,7 @@
   --border: color-mix(in srgb, var(--fg) 20%, var(--bg));
   --border-w: 2px;
   --border-style: dashed;
-  --font-body: 'Sriracha', cursive;
+  --font-body: 'Sriracha Fixed', 'Sriracha', cursive;
   --font-handwriting: 'Borel', cursive;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
