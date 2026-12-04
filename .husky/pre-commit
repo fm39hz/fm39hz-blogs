@@ -1,2 +1,3 @@
+bun scripts/normalize-content.mjs
 bun scripts/update-dates.mjs
 bunx lint-staged

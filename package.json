@@ -13,6 +13,7 @@
 		"test": "bun test",
 		"format": "bunx --bun @biomejs/biome check --max-diagnostics 100 --write --unsafe && bun run lint:styles --fix",
 		"check:content": "bun scripts/check-content.ts",
+		"content:normalize": "bun scripts/normalize-content.mjs",
 		"font:diagram": "bun scripts/build-diagram-font.ts",
 		"prebuild": "bun scripts/build-diagram-font.ts",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
@@ -57,7 +58,8 @@
 	},
 	"lint-staged": {
 		"*.{js,ts,svelte,css,json}": "bunx --bun @biomejs/biome check --max-diagnostics 100 --write --unsafe",
-		"*.scss": "stylelint --fix"
+		"*.scss": "stylelint --fix",
+		"*.md": "bun scripts/normalize-content.mjs"
 	},
 	"dependencies": {
 		"@floating-ui/dom": "^1.6.13",
