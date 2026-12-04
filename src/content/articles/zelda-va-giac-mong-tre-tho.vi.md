@@ -1,7 +1,7 @@
 ---
 author: FM39hz
 pubDatetime: 2026-12-26
-modDatetime: 2026-12-03
+modDatetime: 2026-12-04
 title: Zelda và Giấc mộng trẻ thơ
 featured: false
 draft: false
@@ -63,7 +63,7 @@ Hành trình của Link bảo không gian nan thì không phải, nhưng bảo l
 
 Để mà nói, gameplay của TMC là 1 trong những tựa game Zelda 2D hoàn mĩ nhất dưới đánh giá chủ quan của tôi. Cùng 1 thế giới, chỉ khác biệt về kích thước đã đem lại cho người ta 2 trải nghiệm rất khác.
 
-Và tại sao tôi lại nói rằng TMC là 1 tựa game về trí tưởng tượng của trẻ con? Vì trẻ con không cần một thế giới khác để có thể phiêu lưu, chúng chỉ cần nhìn thế giới hiện tại bằng một góc nhìn khác. Một chiếc hộp carton có thể trở thành chiếc thuyền vượt đại dương săn tìm kho báu. Một chiếc đệm gập đôi biến thành cái lều cắm trại. Một chú chuột bông có thể trở thành kiếm sĩ anh hùng. Một con mèo con có thể trở thành quái thú hung hãn. TMC đã biến cơ chế đó thành gameplay, thành concept, khai thác 1 cách hoàn hảo cấu trúc này.
+Và tại sao tôi lại nói rằng TMC là 1 tựa game về trí tưởng tượng của trẻ con? Vì trẻ con vốn cũng không cần một thế giới khác để có thể phiêu lưu, có lẽ chúng chỉ cần nhìn thế giới hiện tại bằng một góc nhìn khác là đủ. Một chiếc hộp carton có thể trở thành chiếc thuyền vượt đại dương săn tìm kho báu, một chiếc đệm gập đôi biến thành cái lều cắm trại, một chú chuột bông có thể trở thành kiếm sĩ anh hùng hay một con mèo con có thể trở thành quái thú hung hãn. TMC đã biến cơ chế đó thành gameplay, thành concept, và khai thác được nó khá là trọn vẹn.
 
 ### To và nhỏ, matter of perspective
 
@@ -75,15 +75,15 @@ Khi Link ở kích cỡ bình thường, mọi thứ diễn ra khá quen thuộc
 
 TMC vẫn giữ truyền thống của những món công cụ giải đố. Chiếc bình hút gió Gust Jar, cây gậy của Pacci, đôi giày hay găng tay đào đất, từng món đều mang lại cảm giác nghịch ngợm như trò đùa trẻ con nhưng lại được đặt để đúng chỗ, đúng công dụng. Cứ ngỡ chúng sẽ chỉ hữu dụng trong dungeon của riêng mình, thế nhưng khi kết hợp với lớp thế giới tí hon xung quanh, chúng lại mở ra những cách tiếp cận rất bất ngờ.
 
-Ai mà nghĩ được rằng cây gậy có thể lật úp chiếc chum để lộ ra 1 điểm hóa nhỏ chứ? Ai ngờ rằng đôi khi ta cần... húc thẳng vào tường với tốc độ cao để chiếc mặt nạ rơi xuống, để lộ ra cánh cửa vào nhà của 1 người bạn Picoru? Chưa kể đến cơ chế phân thân của thanh Four Sword, hay còn được gọi là Tứ Nguyên Kiếm, cho phép tạo ra 2 cho tới 4 bản thể cùng lúc để đẩy đá hay đè lên công tắc. Nhờ vậy, Thị trấn Hyrule không bao giờ thành 1 cái chợ chỉ để mua máu, nó giống 1 không gian đầm ấm mà sống động, để cứ mỗi lần nhặt được đồ chơi mới hay mở thêm số lượng phân thân, ta lại thấy thêm vài ngóc ngách mới để chọc ngoáy, thỏa cái trí tò mò con nít.
+Ai mà nghĩ được rằng cây gậy có thể lật úp chiếc chum để lộ ra 1 điểm hóa nhỏ chứ? Ai ngờ rằng đôi khi ta cần... húc thẳng vào tường, với tốc độ cao nhất để khiến cho chiếc mặt nạ rơi xuống, lộ ra cánh cửa vào nhà của 1 người bạn Picoru? Chưa kể đến cơ chế phân thân của thanh Four Sword, hay còn được gọi là Tứ Nguyên Kiếm, cho phép tạo ra 2 cho tới 4 bản thể cùng lúc để đẩy đá hay đè lên công tắc. Nhờ đó, Thị trấn Hyrule không trở thành thành 1 cái chợ chỉ để mua sữa từ Malon hay mua đồ ở cửa tiệm, nó giống 1 ngôi nhà lớn đầm ấm, sống động, nơi mà cứ mỗi lần nhặt được đồ chơi mới hay mở thêm số lượng phân thân ta sẽ lại thấy thêm vài ngóc ngách mới để chọc ngoáy, thỏa cái trí tò mò trẻ con.
 
 ### Chiến đấu và giải đố
 
-Về cơ chế combat, có lẽ nó là 1 điểm trừ với những người đã quen với những combat phức tạp. Nhưng, phức tạp không đồng nghĩa với hay và đơn giản không đồng nghĩa với tệ, vả lại TMC còn là 1 tựa game hướng tới cả trẻ nhỏ, lại gói gọn trên 2 nút A và B, nên việc combat đơn giản và hơi spam là điều dễ hiểu. Chẳng lẽ chúng ta nên kì vọng 1 người chơi nhí sẽ ngồi tune chỉ số Crit để lấy được đòn turn break rồi sau đó bấm parry đúng 0.3367564ms sau sao? Để bù lại, game vẫn có hệ thống bí kíp kiếm thuật học từ các anh em kiếm sư, giúp Link mở thêm đòn xoay, lao kiếm hay chém xuống để đỡ nhàm tay hơn về sau.
+Về cơ chế combat, có lẽ nó là 1 điểm trừ với những người đã quen với những combat phức tạp. Nhưng, phức tạp không đồng nghĩa với hay mà đơn giản cũng đâu đồng nghĩa với tệ. Vả lại, TMC còn là 1 tựa game hướng tới cả trẻ nhỏ, lại gói gọn trên 2 nút A và B, nên việc combat đơn giản và hơi mang lại cảm giác spam cũng là điều dễ hiểu. Chẳng lẽ chúng ta nên kì vọng 1 người chơi nhí sẽ ngồi tune chỉ số Crit chính xác 69,96% để lấy được đòn turn break trước khi canh nhịp bấm parry đúng 0.3367564ms sau sao? Để bù lại, game vẫn có hệ thống bí kíp kiếm thuật học từ các anh em kiếm sư, giúp Link mở mấy dòn kiểu xoay kiếm, đâm kiếm và đặc biệt là tuyệt chiêu chém bể bình (đúng rồi cái đòn đó chính xác là chỉ để chém bể được bình thôi) để đỡ nhàm tay hơn về sau.
 
-Dù vậy, số lượng loại quái vật và biến thể trong game nói trắng ra là không nhiều, và đánh nhau vẫn khá là đơn điệu. Tôi không thể dối lòng mình mà cho nó thêm điểm cộng nào khác ở đây, dẫu đó vốn không phải thế mạnh của dòng game này.
+Dù vậy, số lượng loại quái vật và biến thể trong game nói trắng ra là không quá nhiều, và nhịp combat phần nào đó vẫn khá là đơn điệu. Tôi không thể dối lòng mình mà cho nó thêm điểm cộng nào khác ở đây, dẫu đó vốn không phải thế mạnh của dòng game này.
 
-Ngược lại, thiết kế dungeon và nhịp phiêu lưu qua các khu vực lại là điểm sáng tốt nhất. Tuy số lượng dungeon chính hơi ít, nhưng mỗi màn đều khai thác triệt để cấu trúc nhiều tầng, cơ chế phân thân và các câu đố môi trường. Những trận đấu boss cũng tròn vai khi buộc người chơi phải vận dụng linh hoạt món công cụ đặc trưng vừa tìm được thay vì chỉ lao vào chém mù quáng.
+Ngược lại, thiết kế dungeon và cái nhịp phiêu lưu qua các khu vực trên bản đồ lại làm rất tốt, cấu trúc cũng được thiết kế hợp lý. Tuy số lượng dungeon chính hơi ít nhưng mỗi màn đều khai thác triệt để cấu trúc nhiều tầng, cơ chế phân thân với các câu đố môi trường. Những trận đánh boss cũng khá tròn vai khi luôn ràng buộc người chơi phải vận dụng linh hoạt những món công cụ đặc trưng vừa tìm được thay vì chỉ lao vào spam nút chém.
 
 ### Những điểm trừ đáng tiếc
 
@@ -103,13 +103,15 @@ Còn tại sao lại phải làm nó, bỏ ra hơn 2 năm rồi lại chưa chơ
 
 ### 1 vài câu chuyện ngoài lề
 
-- TMC là 1 trong nhóm số ít những tựa Zelda còn sử dụng tới thanh Four Sword. Thanh kiếm này, bản gốc của nó cũng dùng tên tiếng Anh luôn, khá là... lười. Dịch giả của chúng tôi, người anh, người bạn của tôi, *Camillius de Beater*, người mà chúng tôi thường gọi vui với biệt danh là "Giáo sư", đã chuyển ngữ nó thành Tứ Nguyên Kiếm, với chữ Nguyên vừa để chỉ tới *Nguyên tố*, do nó thực sự được ghép từ 4 nguyên tố của 4 điện thờ, vừa chỉ tới *Nguyên bản*, 1 cách chuyển ngữ khá là hay và... nghe cũng kêu nữa, nhỉ?
-- Màn hình khi chết, chữ *GAME OVER* bị Flagship tái sử dụng ký tự *E*, tức khi lưu trong ROM chỉ có các ký tự *G*, *A*, *M*, *E*, *O*, *V*, *R*, điều này đã gây khó cho tôi trong quá trình xử lý. Và rốt cuộc, tôi đã làm 1 trick lỏ (vì quá lười ngồi sửa asm), chọn cách dịch nó thành 1 cụm mà trong tiếng Việt cũng có chữ lặp lại ở vị trí số 4 và số 8. Cụm tôi chọn là *CHƠI LẠI?*, cũng khá hợp lý ấy chứ nhỉ?
+- TMC là 1 trong nhóm số ít những tựa Zelda còn sử dụng tới thanh Four Sword. Thanh kiếm này, bản gốc của nó cũng dùng tên tiếng Anh luôn, khá là... lười. Dịch giả của chúng tôi, người anh, người bạn của tôi, *Camillius de Beater*, đã chuyển ngữ nó thành *Tứ Nguyên Kiếm*, với chữ *Nguyên* vừa để chỉ tới *Nguyên tố*, do nó thực sự được ghép từ 4 nguyên tố của 4 điện thờ, vừa chỉ tới *Nguyên bản*, 1 cách chuyển ngữ khá là hay mà... nghe cũng kêu nữa, nhỉ?
+- Màn hình khi chết, chữ *GAME OVER* bị Flagship tái sử dụng ký tự *E*, tức khi lưu trong ROM chỉ có các ký tự "G-A-M-[E]-\_-O-V-[E]-R", điều này đã gây khó cho tôi trong quá trình xử lý. Và rốt cuộc, tôi đã làm 1 trick lỏ (vì lười ngồi làm lại asm cho đúng 1 ký tự ntn), là chọn cách dịch nó thành 1 cụm mà trong tiếng Việt cũng có chữ lặp lại ở vị trí số 4 và số 8. Cụm tôi chọn là *CHƠI LẠI?*, "C-H-Ơ-[I]-\_-L-Ạ-[I]-?" cũng khá hợp lý ấy chứ nhỉ?
 
 ## Trí tưởng tượng của trẻ thơ
 
 Sẽ tới 1 ngày, chúng ta bị áp lực cơm áo gạo tiền đè nặng lên đôi vai. Sẽ tới 1 ngày, chúng ta không còn nhớ nổi cảm giác của bản thân vào ngày bé, háo hức chờ đợi tới Tết để thưởng thức dăm món quà vặt. Nhưng tôi tin rằng, những hồi ức tuổi thơ luôn là điều đáng để chúng ta nhớ tới. Những con quái vật hùng mạnh, những người bạn tí hon, những vật cản đời thường như chiếc lá hay giọt nước, không phải đều là kết tinh của trí tưởng tượng trẻ thơ hay sao?
 
 TMC với tôi là 1 tuổi thơ muộn màng, là sự ngây ngô quá tuổi, là những giấc mộng và những chuyến phiêu lưu không hồi kết ấy.
+
+> Vì đôi khi, thứ duy nhất chúng ta cần là học cách được ngây ngô.
 
 Đó, là những tản mạn vô thưởng vô phạt của tôi về tựa game có thể nói là cũ nhưng không cổ này, 1 tuyệt phẩm của dòng Zelda 2D.
