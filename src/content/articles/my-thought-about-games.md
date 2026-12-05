@@ -1,7 +1,7 @@
 ---
 author: FM39hz
 pubDatetime: 2026-01-02
-modDatetime: 2026-11-30
+modDatetime: 2026-12-05
 title: My thoughts about Games
 featured: false
 draft: false
@@ -53,7 +53,9 @@ A Rule distinguishes an applicable situation, the inputs it accepts there, and t
 
 This already tells me that a bare proper noun cannot sit outside the form and steer a Rule on its own. If a specific identity matters, the Rule has to encode it through a typed position, a represented property, a value, or a Role relation. A concrete occupant enters through that position, while the law belongs to the relation between positions. Any difference in how that occupant is treated must be carried by that encoded distinction.
 
-The same applies when a Rule concerns something unique. Uniqueness may be encoded as a property, identity as a value, and exclusive authority as a Role relation. Once encoded in the Rules, the distinction is available everywhere those Rules reach. Until then, a bare name is merely an exception pretending to be a law.
+The same applies when a Rule concerns something unique, and the chess King is the case that made me rethink how. My first instinct was to say that royalty is a property of the piece: Kings are the things that can be checked. That turns out to be the wrong place to put it. In Knightmate the Knight is the royal piece and the King moves around like a commoner, yet check, checkmate, and the ban on stepping into an attack all read exactly as before. So the law of check never mentions Kings. It mentions the royal piece of a side, and something else says which piece that is. That something is a designation. It is declared once, it picks exactly 1 piece per side, and it can be pointed somewhere else without rewriting a single law around it.
+
+So identity is not the enemy here. It is legitimate the moment it is declared, and it then lives in 3 places that are easy to blur: the kind of thing the design describes, the particular thing sitting on the board in this instance, and the designation that points a law at it. Uniqueness may be declared as a designation, identity as a value, and exclusive authority as a Role relation. Once declared in the Rules, the distinction is available everywhere those Rules reach, and every Rule has to respect it. Until then, a bare name is merely an exception pretending to be a law.
 
 So a Rule contains typed positions and the relation among them. Configurations later provide occupants and values for those positions. 1 Rule clause may be applied many times, and several Rule clauses may participate in 1 transition. The clause, its particular application, and the intervention that may have prompted it are 3 different things.
 
@@ -143,13 +145,31 @@ Before applying any bridge to Game, the structural representation must already b
 
 A structural extraction is Structurally Playable when at least 1 reachable State contains an Agency point.
 
-My single bridge is this:
+For a long while I had a single bridge here: the extraction of a Game must be Structurally Playable. Then I tried it on the 2 games I trust my intuition about the most, and it broke on the second.
 
-> Within the simulation-first scope of this article, the independently justified and declared structural extraction of a Game must be Structurally Playable.
+Chess passes without effort. At the very first position White can push the King's pawn or the Queen's pawn, Black contributes nothing either way, and the 2 Continuations differ. Snakes and Ladders does not pass. Whatever the board looks like, each player has exactly 1 admitted contribution at every State, which is to spin. The spinner settles everything, and by the account above that is internal branching, not Agency. I am not willing to declare that Snakes and Ladders is not a game just to keep 1 sentence of mine tidy.
 
-In other words, the extraction's Rule-constituted Possibility Space must contain somewhere 2 admitted Contribution Profiles that differ within a finite Role block, agree everywhere else, and open different Continuations.
+So the bridge comes in 2 tiers. Call an extraction Open when, somewhere reachable, 2 results that count as different are both still possible, whether a contribution or the form itself ends up selecting between them.
 
-That domain includes activities in which chance may settle every outcome. Whether those activities count as games has to be judged on grounds independent of Agency, such as a rulebook, the practice of the people who arrange or play it, and the terms they use to describe it. Admitting only activities that already pass the test would settle the hypothesis in advance, so an independently recognized game whose justified extraction has no Agency at any reachable State would refute the bridge in that domain. One recorded Trajectory cannot establish that absence, so I have to examine the admitted alternatives across the reachable form.
+> First tier: within the simulation-first scope of this article, the independently justified and declared structural extraction of a Game must be Open.
+>
+> Second tier: where the participants of a Game can affect how it comes out, that extraction must also be Structurally Playable, through a Role whose own result is at stake.
+
+Snakes and Ladders passes the first tier and fails the second. Chess passes both. A form with 1 path from beginning to end fails the first, however much it moves on the screen.
+
+Whether an activity counts as a game in the first place has to be judged on grounds independent of both tiers, such as a rulebook, the practice of the people who arrange or play it, and the terms they use to describe it. Admitting only activities that already pass the test would settle the hypothesis in advance. An independently recognized game whose justified extraction is not even Open would refute the first tier. One recorded Trajectory cannot establish that absence, so I have to examine the admitted alternatives across the reachable form.
+
+The second tier is carrying more than the old sentence admitted. It only means something after 4 comparisons have been declared, and this is the thing I asked you to hold onto back at the Xiangqi pawn.
+
+- What counts as the same. Suppose I may mark my seat with a red token or a blue token, and nothing in the Rules ever tells red from blue. The 2 Continuations differ, but only by a relabelling. That choice is cosmetic. It becomes a real fork the moment the Rules declare something that tells the alternatives apart, such as which result counts as winning.
+
+- What counts as a result. A locked door that lets me try again after a wrong code gives me 2 contributions with 2 different Continuations, and neither of them closes anything, because I can still get through either way. A choice has standing when 1 alternative closes a result that the other keeps open. In chess, moving the King's Rook gives up castling on that side for the rest of the game, and no later move brings the right back. Standing depends on which results I agreed to count. If still standing in front of the door counts as 1 of them, walking through closes it.
+
+- At what grain. The same game may be written 1 move at a time or 1 hand movement at a time. A choice found in the coarse description is still there in the finer description, provided the finer steps keep pace with each other and none of them quietly hands the decision to chance. The reverse does not hold. A finer description may contain choices the coarse 1 never recorded, so failing to find Agency in a simplified model proves nothing about the thing it simplifies.
+
+- Whose it is. In a judged performance, the only Role whose contribution changes the score may be the judge, and the judge's own result is not what is being decided. Agency exists in that form. It just does not belong to the performer. The same goes for a simplified model that says "the player chooses" when, 1 level down, a director system makes the choice and the player only confirms it.
+
+None of the 4 is settled by the form alone. Each is a declaration, and each needs evidence from outside the test, the same way the extraction itself does.
 
 This is the necessary structure I was looking for. It leaves the rest of the Game wonderfully unresolved. Nothing here says the supporting contribution is wise, satisfying, expressive, fair, difficult, informed, or even noticed. Those judgments require more relations. The 1 relation kept here is the 1, without which the Operating Instance can still run, but every admitted contribution remains ceremonial.
 
@@ -161,7 +181,9 @@ The usual answer is to find a form that satisfies the condition but does not fee
 
 A goal can distinguish a contribution someone prefers from a fork nobody values. An intention can explain why a Rule was authored. A culture can decide which forms it recognizes and which ones it does not. An observer can find 1 Trajectory profound and another unbearable. All of that may matter more than anything in this article. None becomes part of the necessary relation merely by being important.
 
-So the bridge rules 1 direction out. It does not manufacture the entire other direction. A form with no Gameness Support fails the condition argued here. A form with Gameness Support has merely reached the point where the rest of the questions can begin.
+So the bridge rules 1 direction out. It does not manufacture the entire other direction. Call the reachable States that contain an Agency point the Gameness Support of a form. A form that is not Open fails the first tier. A form with empty Gameness Support fails the second. A form that passes both has merely reached the point where the rest of the questions can begin.
+
+Both tiers say somewhere, not everywhere. How much of a form carries that support, where it sits, and how long the forks it opens stay open are separate questions. They are the ones behind my feeling that some things are less game than they seem.
 
 ## Some Thought Experiments
 
@@ -172,4 +194,6 @@ For each case, ask which relation changed: the Rules, their configured form, an 
 - The ball enters the net. No player is offside, yet the assistant referee raises the flag, the referee disallows the goal, and VAR is not consulted. At that moment, is this still the same game of **football**? Do the Rules give the referee the power only to judge what happened, or to make a ruling that counts even when the judgment is wrong? Does VAR change the Rules of football, or only how decisions are checked and made final?
 - In a **D&D** session, the DM gives 1 player 2 turns to compensate for falling behind the rest of the table. Is this still the same game? Was the DM allowed to make that ruling under the Rules the table was already using, or did the table just add a house rule?
 - 6 children play by Rules they made together. Child A scores with a move that is allowed at the time. Before child B can repeat it, the group changes the Rule to forbid it. Does the new Rule erase A's earlier score, or does it apply only from that moment onward? If B performs the move anyway, is it valid now? What changed between the 2 attempts? What game are they playing now?
-- Both **Snakes and Ladders** and **Ludo** run on a 6-sided die. In Snakes and Ladders, you roll and move your 1 piece to whatever square the roll lands on, climb a ladder, or slide down a snake. In Ludo, the same die roll can leave you choosing whether to bring out a new piece or advance 1 of the pieces already on the board, and in **D&D** a d20 roll sits inside a choice of what to attempt in the first place. Does the die in Snakes and Ladders leave room for Agency anywhere, or does it settle everything by internal chance? If Snakes and Ladders still counts as a game, what does that do to the bridge? And what changed between Snakes and Ladders and Ludo when both use the same die?
+- Both **Snakes and Ladders** and **Ludo** run on a 6-sided die. In Snakes and Ladders, you roll and move your 1 piece to whatever square the roll lands on, climb a ladder, or slide down a snake. In Ludo, the same die roll can leave you choosing whether to bring out a new piece or advance 1 of the pieces already on the board, and in **D&D** a d20 roll sits inside a choice of what to attempt in the first place. Does the die in Snakes and Ladders leave room for Agency anywhere, or does it settle everything by internal chance? Which tier does each of the 3 pass? And what changed between Snakes and Ladders and Ludo when both use the same die?
+- Football is a sport and a game. A gymnast performs a routine and a panel turns it into a score. Is **gymnastics** or **figure skating** a game too, or only a sport? Who holds more than 1 admitted contribution that changes the score, the performer or the judge? Does choosing which routine to attempt count, or was that decided before the form began? If the panel were replaced by a sensor that measures the routine exactly, would anything be left that anybody chooses?
+- A corridor in a video game accepts every button on the controller for 10 minutes, and every 1 of them leads to the same cutscene. The same game, taken whole, contains hundreds of real forks. Does the whole pass? Does the corridor? Which of the 2 answers were you actually asking for?
